@@ -11,7 +11,7 @@
 Please **do not** report security vulnerabilities through public GitHub issues.
 
 Instead, report them privately via **GitHub Security Advisories** on this repository:
-`https://github.com/Haleplay/solidify/security/advisories/new`
+`https://github.com/kaushikgokhale/solidify/security/advisories/new`
 
 Include:
 - A clear description of the issue and potential impact.

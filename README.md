@@ -50,10 +50,10 @@ See the full checks reference in [docs/pillars.md](docs/pillars.md).
 
 ```bash
 # Install globally
-uv tool install solidify-cli --from git+https://github.com/Haleplay/solidify.git
+uv tool install solidify-cli --from git+https://github.com/kaushikgokhale/solidify.git
 
 # Or run directly without installing
-uvx --from git+https://github.com/Haleplay/solidify.git solidify init --here --ai claude
+uvx --from git+https://github.com/kaushikgokhale/solidify.git solidify init --here --ai claude
 ```
 
 ### Bootstrap a project
@@ -167,7 +167,7 @@ Initializing a repository creates:
 ## Development
 
 ```bash
-git clone https://github.com/Haleplay/solidify.git
+git clone https://github.com/kaushikgokhale/solidify.git
 cd solidify
 uv sync --extra dev
 uv run pytest
