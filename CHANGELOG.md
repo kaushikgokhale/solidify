@@ -2,6 +2,13 @@
 
 All notable changes to Solidify will be documented in this file.
 
+## [1.0.1] - 2026-12-29
+
+### Changed
+- Updated repository URLs across `README.md`, `SECURITY.md`, `pyproject.toml`, and setup scripts.
+- Updated `LICENSE` copyright holder and package author metadata.
+- Streamlined the bottom section of `README.md`.
+
 ## [1.0.0] - 2026-12-29
 
 ### Added
