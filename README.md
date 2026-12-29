@@ -178,4 +178,4 @@ uv run ruff check src tests
 
 MIT License - Copyright © 2026 Haleplay.
 
-Made with ❤️ from [Kaushik Gokhale](https://www.linkedin.com/in/kaushikgokhale)
+Made with ❤️ by [Kaushik Gokhale](https://www.linkedin.com/in/kaushikgokhale)
