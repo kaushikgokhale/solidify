@@ -16,7 +16,9 @@ def test_init_workspace_creates_expected_structure(tmp_path: Path) -> None:
     assert not res.skipped_files
 
     assert (tmp_path / ".solidify" / "config.json").is_file()
-    assert (tmp_path / ".solidify" / "standards.md").is_file()
+    assert (tmp_path / ".solidify" / "memory" / "standards.md").is_file()
+    assert (tmp_path / ".solidify" / "memory" / "architecture.md").is_file()
+    assert (tmp_path / ".solidify" / "memory" / "decisions.md").is_file()
     assert (tmp_path / ".solidify" / "checklists" / "production-readiness.md").is_file()
     assert (tmp_path / ".solidify" / "workflows" / "full-production.yml").is_file()
     assert (tmp_path / ".solidify" / "scripts" / "check-prerequisites.sh").is_file()

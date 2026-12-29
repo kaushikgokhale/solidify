@@ -9,7 +9,7 @@ if [ ! -d "${SOLIDIFY_DIR}" ]; then
   exit 1
 fi
 
-for req in "standards.md" "config.json" "checklists/production-readiness.md"; do
+for req in "memory/standards.md" "config.json" "checklists/production-readiness.md"; do
   if [ ! -f "${SOLIDIFY_DIR}/${req}" ]; then
     echo "ERROR: Missing ${SOLIDIFY_DIR}/${req}" >&2
     exit 1

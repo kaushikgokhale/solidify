@@ -23,7 +23,8 @@ def test_validate_initialized_and_updated_checklist(tmp_path: Path) -> None:
     assert report.ok
     assert report.total_items == len(CHECKS)
     assert report.total_done == 0
-    assert any("standards.md" in w for w in report.warnings)
+    assert any("memory/standards.md" in w for w in report.warnings)
+    assert any("memory/architecture.md" in w for w in report.warnings)
 
     checklist_path = tmp_path / ".solidify" / "checklists" / "production-readiness.md"
     updated = checklist_path.read_text(encoding="utf-8").replace(

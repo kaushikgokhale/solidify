@@ -1,6 +1,6 @@
 # Remediation Plan — [PROJECT_NAME]
 
-> Generated from `.solidify/audits/` and constrained by `.solidify/standards.md`.
+> Generated from `.solidify/audits/` and constrained by `.solidify/memory/standards.md`.
 
 ## Priority Strategy
 - **Wave 0 (P0 Launch Blockers):** Security criticals (`SEC-01`–`SEC-06`), idempotency (`SCALE-06`), backups (`REL-01`), integration tests (`REL-05`).

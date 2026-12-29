@@ -12,12 +12,12 @@ Perform the final pre-production release gate before shipping to real users and 
 
 ## Instructions
 1. **Run automated readiness gates** (if CLI is available):
-   - Read `.solidify/config.json` (`include_polish`) and `.solidify/standards.md`.
+   - Read `.solidify/config.json` (`include_polish`) and `.solidify/memory/standards.md`.
    - Run `solidify validate . --strict` and inspect errors, warnings (unfilled `[PROJECT_NAME]`/`TBD` placeholders), and checklist completion.
    - Run `solidify audit . --fail-on fail` (add `--no-polish` if `include_polish` is `false`) and confirm zero unresolved `fail` findings on core checks.
-   - Confirm all launch-critical blockers are verified (`- [x]` with evidence) or explicitly documented: `SEC-01`–`SEC-06`, `SCALE-06`, `REL-01`, `REL-05` (and any P0 items marked in `.solidify/standards.md`).
+   - Confirm all launch-critical blockers are verified (`- [x]` with evidence) or explicitly documented: `SEC-01`–`SEC-06`, `SCALE-06`, `REL-01`, `REL-05` (and any P0 items marked in `.solidify/memory/standards.md`).
 2. **Audit exceptions & expiry dates:**
-   - Review `.solidify/standards.md` Section 6 ("Out of Scope / Explicit Exceptions").
+   - Review `.solidify/memory/standards.md` Section 6 ("Out of Scope / Explicit Exceptions") and `.solidify/memory/decisions.md` ("Active Risk Waivers").
    - Flag any exception that is **missing an owner**, **missing an expiry date**, or **already expired** as a gate issue.
 3. **Verify release & operational prerequisites:**
    - **Source & CI:** clean git status, identified commit SHA / branch / proposed version tag, and green CI pipeline (tests, lint, typecheck, build) on that exact commit.

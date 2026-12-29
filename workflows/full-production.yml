@@ -5,7 +5,7 @@ description: End-to-end hardening across all 5 core pillars plus optional UI des
 steps:
   - id: standards
     command: /solidify.standards
-    output: .solidify/standards.md
+    output: .solidify/memory/standards.md
     gate: All SLOs and security rules defined without TBD placeholders
   - id: audit
     command: /solidify.audit

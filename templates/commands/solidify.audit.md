@@ -4,7 +4,7 @@ description: "Run an evidence-backed production-readiness audit across all Solid
 
 # /solidify.audit
 
-Audit the codebase against `.solidify/standards.md` and Solidify's pillars (all checks, or a single pillar passed as an argument).
+Audit the codebase against `.solidify/memory/standards.md` and Solidify's pillars (all checks, or a single pillar passed as an argument).
 
 ## Arguments & Scope
 - **Optional pillar argument:** `fast`, `ux`, `secure`, `scale`, `reliable`, or `polish` (e.g., `/solidify.audit secure`).
@@ -13,8 +13,8 @@ Audit the codebase against `.solidify/standards.md` and Solidify's pillars (all 
 
 ## Instructions
 1. **Load context:**
-   - Read `.solidify/standards.md` (SLOs, stack profile, documented exceptions) and `.solidify/templates/audit-template.md`.
-   - If `.solidify/standards.md` is missing or full of `TBD` placeholders, note the gap and still complete the audit using conservative production defaults (recommending `/solidify.standards`).
+   - Read `.solidify/memory/standards.md` (SLOs, stack profile, documented exceptions), `.solidify/memory/architecture.md` (topology & critical user journeys), `.solidify/memory/decisions.md` (prior decisions/waivers), and `.solidify/templates/audit-template.md`.
+   - If `.solidify/memory/standards.md` is missing or full of `TBD` placeholders, note the gap and still complete the audit using conservative production defaults (recommending `/solidify.standards`).
 2. **Collect fast heuristic signals (if CLI is available):**
    - Full audit: run `solidify audit . --output .solidify/audits/latest-heuristic.md` (add `--no-polish` if `include_polish` is `false`).
    - Scoped audit: run `solidify audit . --pillar <pillar> --output .solidify/audits/latest-heuristic.md`.
@@ -27,7 +27,7 @@ Audit the codebase against `.solidify/standards.md` and Solidify's pillars (all 
    - **Make It Reliable (`REL-01`–`REL-07`):** automated encrypted off-instance backups & tested restore runbook, structured JSON logs with correlation IDs & PII/secret redaction, OpenTelemetry tracing, explicit connect/read/pool timeouts, CI integration tests covering critical real flows (happy + failure paths), automated deploy rollbacks & expand-contract migrations, `p95`/`p99` latency histograms & `5xx` SLO alerting.
    - **Make It Polished (`POLISH-01`–`POLISH-08`, optional):** visual hierarchy, 12-column grid, 3–5 step type scale, one primary accent color, progressive-enhancement hero depth, staggered reveal (`< 600ms`), restrained scroll-linked motion, and hover/`:focus-visible`/active/disabled/loading micro-interactions.
 4. **Classify every check in scope honestly:**
-   - Status: `PASS` (verified in code/config), `WARN` (partial, risky, or unverified), `FAIL` (missing or vulnerable), `N/A` (genuinely inapplicable, with brief reason), or `WAIVED` (documented exception in `.solidify/standards.md` with owner & expiry).
+   - Status: `PASS` (verified in code/config), `WARN` (partial, risky, or unverified), `FAIL` (missing or vulnerable), `N/A` (genuinely inapplicable, with brief reason), or `WAIVED` (documented exception in `.solidify/memory/standards.md` with owner & expiry).
    - Prioritize findings consistently:
      - **P0 (Critical):** `SEC-01`–`SEC-04`, `SEC-06`, `SCALE-06`, `REL-01`, plus `SEC-05` on auth/payment routes and `REL-05` if zero critical-flow tests exist, or any finding directly violating an SLO/non-negotiable in `standards.md`.
      - **P1 (High):** remaining `high` checks (`FAST-01`, `FAST-05`, `FAST-06`, `UX-03`, `UX-04`, `SCALE-01`–`SCALE-03`, `SCALE-05`, `REL-02`, `REL-04`, `REL-06`, etc.).

@@ -1,6 +1,6 @@
 # Production Standards — [PROJECT_NAME]
 
-> Solidify's equivalent of Spec Kit's `constitution.md`. Define the non-negotiable production bar that every hardening pass and pull request must satisfy.
+> Persistent production bar stored in `.solidify/memory/standards.md` (Solidify's equivalent of Spec Kit's `.specify/memory/constitution.md`). Define the non-negotiable standards that every hardening pass and pull request must satisfy.
 
 ## 1. Service Profile
 - **Application / Repo:** `[PROJECT_NAME]`

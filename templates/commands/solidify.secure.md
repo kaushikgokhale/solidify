@@ -8,7 +8,7 @@ Run the **Make It Secure** pillar (`SEC-01`–`SEC-06`) before exposing the appl
 
 ## Arguments & Scope
 - Optional arguments: target path/module, specific check IDs (e.g., `SEC-03 SEC-04`), or `audit-only` (report findings with `file:line` without editing code).
-- Read `.solidify/standards.md` first for auth architecture, compliance scope, and any explicitly documented exceptions.
+- Read `.solidify/memory/standards.md` first for auth architecture, compliance scope, and any explicitly documented exceptions.
 
 ## Discovery & Baseline
 1. Run `solidify audit . --pillar secure` (if the CLI is available) as a fast starting scan — never rely on keyword checks alone; inspect actual auth, middleware, query, cookie, and secret-loading paths.

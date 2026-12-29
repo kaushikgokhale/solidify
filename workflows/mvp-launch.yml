@@ -5,7 +5,7 @@ description: Fast launch gate focused on P0 security, reliability, and critical 
 steps:
   - id: standards
     command: /solidify.standards
-    output: .solidify/standards.md
+    output: .solidify/memory/standards.md
     gate: Minimum launch bar documented
   - id: audit
     command: /solidify.audit

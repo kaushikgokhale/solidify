@@ -12,7 +12,7 @@ Independently verify that completed hardening work holds up under static scans, 
 
 ## Instructions
 1. **Load baseline & config:**
-   - Read `.solidify/config.json` (`include_polish`), `.solidify/standards.md` (SLOs & documented exceptions), `.solidify/plans/tasks.md` (if present), and the baseline `.solidify/audits/audit-report.md` (and `latest-heuristic.md` if present).
+   - Read `.solidify/config.json` (`include_polish`), `.solidify/memory/standards.md` (SLOs & documented exceptions), `.solidify/plans/tasks.md` (if present), and the baseline `.solidify/audits/audit-report.md` (and `latest-heuristic.md` if present).
 2. **Run Solidify CLI checks (if available):**
    - Heuristic re-audit: `solidify audit . --output .solidify/audits/verify-heuristic.md` (add `--pillar <pillar>` if scoped, or `--no-polish` if `include_polish` is `false`).
    - Workspace & checklist validation: `solidify validate .`.

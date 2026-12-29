@@ -8,7 +8,7 @@ Run the **Make It Look Good** pillar (`UX-01`–`UX-06`) so the app feels fast, 
 
 ## Arguments & Scope
 - Optional arguments: target path/routes/components, specific check IDs (e.g., `UX-03 UX-04`), or `audit-only` (report findings with `file:line` without editing code).
-- Read `.solidify/standards.md` first for CLS/LCP targets, supported viewports, and any `N/A` exceptions (e.g., API-only repos).
+- Read `.solidify/memory/standards.md` first for CLS/LCP targets, supported viewports, and any `N/A` exceptions (e.g., API-only repos).
 
 ## Discovery & Baseline
 1. Run `solidify audit . --pillar ux` (if the CLI is available) as an initial signal — note responsive behavior and perceived-speed flows always require manual code inspection.

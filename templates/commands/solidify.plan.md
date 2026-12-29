@@ -8,7 +8,7 @@ Translate audit findings into a concrete, dependency-aware engineering remediati
 
 ## Inputs & Prerequisites
 - Read `.solidify/config.json` (respect `include_polish`).
-- Read `.solidify/standards.md` (SLOs, non-negotiables, documented exceptions).
+- Read `.solidify/memory/standards.md` (SLOs, non-negotiables, documented exceptions).
 - Read the latest audit report: `.solidify/audits/audit-report.md` (or the scoped `<pillar>-audit.md` / `security-audit.md` if the user specifies a scope).
 - Load `.solidify/templates/remediation-plan-template.md`.
 - If no audit report exists yet, stop and tell the user to run `/solidify.audit` first.
@@ -16,7 +16,7 @@ Translate audit findings into a concrete, dependency-aware engineering remediati
 ## Instructions
 1. **Filter & reconcile findings:**
    - Include every non-waived `FAIL` and `WARN` finding from the audit.
-   - Do **not** schedule checks marked `N/A`, and list checks marked `WAIVED` separately with their owner and expiry date from `.solidify/standards.md` so nothing is silently dropped.
+   - Do **not** schedule checks marked `N/A`, and list checks marked `WAIVED` separately with their owner and expiry date from `.solidify/memory/standards.md` so nothing is silently dropped.
    - Flag any finding that requires human action outside code (e.g., secret rotation, DNS/CDN config, managed DB backup policy, alert routing) explicitly.
 2. **Group into rollout waves** consistent with `standards.md` and finding severity:
    - **Wave 0 (P0 — Launch Blockers):** critical security fixes (`SEC-01`–`SEC-04`, `SEC-06`, auth/payment `SEC-05`), `Idempotency-Key` (`SCALE-06`), backups & restore runbook (`REL-01`), and baseline critical-flow integration tests (`REL-05`) needed before making risky refactors.

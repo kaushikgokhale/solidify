@@ -10,7 +10,7 @@ if (-not (Test-Path $SolidifyDir -PathType Container)) {
     exit 1
 }
 
-foreach ($rel in @("standards.md", "config.json", "checklists/production-readiness.md")) {
+foreach ($rel in @("memory/standards.md", "config.json", "checklists/production-readiness.md")) {
     $full = Join-Path $SolidifyDir $rel
     if (-not (Test-Path $full -PathType Leaf)) {
         Write-Error "ERROR: Missing $full"

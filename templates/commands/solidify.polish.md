@@ -8,7 +8,7 @@ Run the optional **Make It Polished** pillar (`POLISH-01`–`POLISH-08`) to turn
 
 ## Arguments & Scope
 - Optional arguments: target pages/components/stylesheets, specific check IDs (e.g., `POLISH-01 POLISH-04`), or `audit-only` (report findings with `file:line` without editing code).
-- Check `.solidify/config.json` (`include_polish`) and `.solidify/standards.md`. If this is an API/CLI-only repo with no UI, report `POLISH-01`–`POLISH-08` as `N/A` and make no unnecessary changes.
+- Check `.solidify/config.json` (`include_polish`) and `.solidify/memory/standards.md`. If this is an API/CLI-only repo with no UI, report `POLISH-01`–`POLISH-08` as `N/A` and make no unnecessary changes.
 
 ## Discovery & Baseline
 1. Run `solidify audit . --pillar polish` (if the CLI is available) for initial CSS token counts (font sizes, hex colors, reduced-motion, `:focus-visible`).

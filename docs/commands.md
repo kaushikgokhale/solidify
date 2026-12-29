@@ -9,7 +9,7 @@
 - `solidify audit [PATH] [--pillar KEY] [--no-polish] [--output FILE] [--json] [--fail-on fail|warn]`
   Run a fast heuristic static scan across the codebase and produce a scorecard and findings report.
 - `solidify validate [PATH] [--strict]`
-  Verify `.solidify/` structure, `config.json`, `standards.md`, and checklist completion per pillar.
+  Verify `.solidify/` structure, `config.json`, `memory/` (`standards.md`, `architecture.md`, `decisions.md`), and checklist completion per pillar.
 - `solidify status [PATH]`
   Alias for quick checklist progress reporting.
 - `solidify list [--pillar KEY] [--json]`
@@ -23,7 +23,7 @@
 
 Run these inside your AI coding agent chat:
 
-1. `/solidify.standards` — Fill out `.solidify/standards.md` with SLOs & launch bar.
+1. `/solidify.standards` — Fill out `.solidify/memory/` (`standards.md`, `architecture.md`, `decisions.md`) with SLOs & launch bar.
 2. `/solidify.audit [pillar]` — Evidence-backed code audit across all 6 pillars or one pillar.
 3. `/solidify.plan` — Prioritized Wave 0 / 1 / 2 remediation plan.
 4. `/solidify.tasks` — Ordered `H###` hardening tasks.

@@ -8,7 +8,7 @@ Run the **Make It Scalable** pillar (`SCALE-01`–`SCALE-06`) so traffic spikes,
 
 ## Arguments & Scope
 - Optional arguments: target path/module, specific check IDs (e.g., `SCALE-04 SCALE-06`), or `audit-only` (report findings with `file:line` without editing code).
-- Read `.solidify/standards.md` first for expected scale, replica count, deployment target, and any `N/A` exceptions.
+- Read `.solidify/memory/standards.md` first for expected scale, replica count, deployment target, and any `N/A` exceptions.
 
 ## Discovery & Baseline
 1. Run `solidify audit . --pillar scale` (if the CLI is available) as an initial signal — statelessness, graceful shutdown, and idempotency require careful code review.

@@ -61,13 +61,30 @@ def validate_workspace(project_root: Path) -> ValidationReport:
         except json.JSONDecodeError as exc:
             report.errors.append(f"Invalid JSON in `.solidify/config.json`: {exc}")
 
-    standards_path = solidify_dir / "standards.md"
+    memory_dir = solidify_dir / "memory"
+    standards_path = memory_dir / "standards.md"
     if not standards_path.is_file():
-        report.errors.append("Missing `.solidify/standards.md`.")
+        report.errors.append("Missing `.solidify/memory/standards.md`.")
     else:
         standards_text = standards_path.read_text(encoding="utf-8")
         if "[PROJECT_NAME]" in standards_text or "TBD" in standards_text:
-            report.warnings.append("`.solidify/standards.md` still has unfilled placeholders (run `/solidify.standards`).")
+            report.warnings.append(
+                "`.solidify/memory/standards.md` still has unfilled placeholders (run `/solidify.standards`)."
+            )
+
+    architecture_path = memory_dir / "architecture.md"
+    if not architecture_path.is_file():
+        report.warnings.append("Missing `.solidify/memory/architecture.md`.")
+    else:
+        arch_text = architecture_path.read_text(encoding="utf-8")
+        if "[PROJECT_NAME]" in arch_text or "TBD" in arch_text:
+            report.warnings.append(
+                "`.solidify/memory/architecture.md` still has unfilled placeholders (run `/solidify.standards`)."
+            )
+
+    decisions_path = memory_dir / "decisions.md"
+    if not decisions_path.is_file():
+        report.warnings.append("Missing `.solidify/memory/decisions.md`.")
 
     checklist_path = solidify_dir / "checklists" / "production-readiness.md"
     if not checklist_path.is_file():

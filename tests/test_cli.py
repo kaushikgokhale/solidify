@@ -33,7 +33,9 @@ def test_cli_init_audit_validate_flow(tmp_path: Path) -> None:
     proj = tmp_path / "demo"
     res_init = runner.invoke(app, ["init", str(proj), "--ai", "claude,antigravity"])
     assert res_init.exit_code == 0
-    assert (proj / ".solidify" / "standards.md").is_file()
+    assert (proj / ".solidify" / "memory" / "standards.md").is_file()
+    assert (proj / ".solidify" / "memory" / "architecture.md").is_file()
+    assert (proj / ".solidify" / "memory" / "decisions.md").is_file()
     assert (proj / ".agents" / "workflows" / "solidify.audit.md").is_file()
 
     (proj / "server.py").write_text(

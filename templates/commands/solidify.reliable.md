@@ -8,7 +8,7 @@ Run the **Make It Reliable** pillar (`REL-01`–`REL-07`) so data survives failu
 
 ## Arguments & Scope
 - Optional arguments: target path/module, specific check IDs (e.g., `REL-02 REL-04`), or `audit-only` (report findings with `file:line` without editing code).
-- Read `.solidify/standards.md` first for availability/latency/timeout SLOs, RTO/RPO goals, and any documented exceptions.
+- Read `.solidify/memory/standards.md` first for availability/latency/timeout SLOs, RTO/RPO goals, and any documented exceptions.
 
 ## Discovery & Baseline
 1. Run `solidify audit . --pillar reliable` (if the CLI is available) as an initial signal — remember the heuristic passes `REL-05` if *any* test files exist even without critical-flow integration tests, so inspect the tests directly.
@@ -25,7 +25,7 @@ Run the **Make It Reliable** pillar (`REL-01`–`REL-07`) so data survives failu
    - Configure OpenTelemetry (or compatible exporter) propagating W3C trace context across HTTP handlers, auth middleware, outbound APIs, queues, and DB spans.
    - Use configurable exporter endpoint/sampling ratio, exclude noisy health-probe spans where helpful, and keep attribute cardinality bounded.
 4. **REL-04 — API Timeouts:**
-   - Set explicit, finite connect/read/pool-acquire timeouts on **every** outbound HTTP client (`fetch`, `axios`, `httpx`, `requests`, `http.Client`), third-party SDK, and DB connection pool (typically `3–10s` for APIs, aligned with `.solidify/standards.md`).
+   - Set explicit, finite connect/read/pool-acquire timeouts on **every** outbound HTTP client (`fetch`, `axios`, `httpx`, `requests`, `http.Client`), third-party SDK, and DB connection pool (typically `3–10s` for APIs, aligned with `.solidify/memory/standards.md`).
    - Ensure internal timeouts are shorter than upstream load-balancer/gateway timeouts, clean up resources on cancellation, and surface clear user-facing retry UX on timeouts.
 5. **REL-05 — Integration Tests:**
    - Add automated CI integration tests exercising real routing, middleware, auth, DB schema/transactions, and error handling across critical journeys (signup/login, core create/read/update flow, checkout/payment + failure cases).

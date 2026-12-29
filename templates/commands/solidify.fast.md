@@ -8,7 +8,7 @@ Run the **Make It Fast** pillar (`FAST-01`–`FAST-07`) to eliminate slow reques
 
 ## Arguments & Scope
 - Optional arguments: target path/module to focus on, specific check IDs (e.g., `FAST-05 FAST-06`), or `audit-only` (report findings with `file:line` without editing code).
-- Read `.solidify/standards.md` first for latency/LCP targets and any documented `N/A` or waived checks.
+- Read `.solidify/memory/standards.md` first for latency/LCP targets and any documented `N/A` or waived checks.
 
 ## Discovery & Baseline
 1. Run `solidify audit . --pillar fast` (if the CLI is available) as an initial signal — treat manual/heuristic items carefully.

@@ -94,7 +94,15 @@ def init_workspace(
     )
 
     if not dry_run:
-        for subdir in ("audits", "plans", "checklists", "templates", "workflows", "scripts"):
+        for subdir in (
+            "memory",
+            "audits",
+            "plans",
+            "checklists",
+            "templates",
+            "workflows",
+            "scripts",
+        ):
             (solidify_dir / subdir).mkdir(parents=True, exist_ok=True)
 
     # Copy baseline templates
@@ -108,15 +116,22 @@ def init_workspace(
             result=result,
         )
 
-    # Seed working standards.md and checklist.md
-    standards_tpl = (templates_dir / "standards-template.md").read_text(encoding="utf-8")
-    _write_if_allowed(
-        solidify_dir / "standards.md",
-        standards_tpl,
-        force=force,
-        dry_run=dry_run,
-        result=result,
-    )
+    # Seed persistent project memory files (Spec Kit `.specify/memory/` parity)
+    for mem_name, tpl_name in (
+        ("standards.md", "standards-template.md"),
+        ("architecture.md", "architecture-template.md"),
+        ("decisions.md", "decisions-template.md"),
+    ):
+        mem_content = (templates_dir / tpl_name).read_text(encoding="utf-8")
+        _write_if_allowed(
+            solidify_dir / "memory" / mem_name,
+            mem_content,
+            force=force,
+            dry_run=dry_run,
+            result=result,
+        )
+
+    # Seed working production-readiness checklist
 
     checklist_tpl = (templates_dir / "checklist-template.md").read_text(encoding="utf-8")
     _write_if_allowed(

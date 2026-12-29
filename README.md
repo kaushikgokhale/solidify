@@ -102,7 +102,7 @@ Once initialized, invoke these directly inside your AI coding agent chat:
 
 | Step | Command | Purpose |
 | :---: | :--- | :--- |
-| 1 | `/solidify.standards` | Define SLOs, security bar, and launch guardrails in `.solidify/standards.md` |
+| 1 | `/solidify.standards` | Define SLOs, security bar, architecture & waivers in `.solidify/memory/` |
 | 2 | `/solidify.audit` | Audit the codebase against all 6 pillars with `file:line` evidence |
 | 3 | `/solidify.plan` | Build a Wave 0 / 1 / 2 remediation plan |
 | 4 | `/solidify.tasks` | Break the plan into dependency-ordered `H###` hardening tasks |
@@ -149,7 +149,10 @@ Initializing a repository creates:
 ```text
 .solidify/
 ├── config.json                        # Solidify version, agents, script flavor, pillars
-├── standards.md                       # Production SLOs & non-negotiables (like constitution.md)
+├── memory/
+│   ├── standards.md                   # Production SLOs & non-negotiables (like constitution.md)
+│   ├── architecture.md                # Stack, DB, cache, queue & deployment topology
+│   └── decisions.md                   # Cross-session hardening decisions & risk waivers
 ├── audits/                            # Heuristic & agent audit reports + release record
 ├── plans/                             # Remediation blueprint & ordered H### tasks
 ├── checklists/
