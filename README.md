@@ -1,11 +1,19 @@
-# Solidify
+<div align="center">
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./media/logo_large_dark.webp"/>
+        <source media="(prefers-color-scheme: light)" srcset="./media/logo_large.webp"/>
+        <img src="./media/logo_large.webp" alt="Solidify Logo" width="200" height="200"/>
+    </picture>
+    <h1>Solidify</h1>
+    <h3><em>Spec Kit gets you building. Solidify gets you to production.</em></h3>
+</div>
 
-**Spec Kit gets you building. Solidify gets you to production.**
+<p align="center">
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"/></a>
+    <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.10+-3776AB.svg" alt="Python 3.10+"/></a>
+</p>
 
 An open-source, command-driven toolkit to audit, harden, polish, and ship AI-generated and spec-driven codebases — inspired by [`github/spec-kit`](https://github.com/github/spec-kit).
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10+-3776AB.svg)](pyproject.toml)
 
 ---
 
