@@ -1,0 +1,15 @@
+id: security-sprint
+name: Security Hardening Sprint
+version: "1.0"
+description: Focused pass to close authentication, secret management, RBAC, SQLi, rate-limit, and cookie gaps.
+steps:
+  - id: audit-secure
+    command: /solidify.audit secure
+    output: .solidify/audits/security-audit.md
+    gate: All SEC-* findings documented with file:line evidence
+  - id: harden-secure
+    command: /solidify.secure
+    gate: SEC-01 through SEC-06 remediated with regression tests
+  - id: verify
+    command: /solidify.verify
+    gate: "`solidify audit --pillar secure --fail-on fail` exits 0"
