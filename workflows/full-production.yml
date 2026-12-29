@@ -10,7 +10,7 @@ steps:
   - id: audit
     command: /solidify.audit
     output: .solidify/audits/audit-report.md
-    gate: All 40 checks reviewed and evidenced
+    gate: All checks reviewed and evidenced
   - id: plan
     command: /solidify.plan
     output: .solidify/plans/remediation-plan.md

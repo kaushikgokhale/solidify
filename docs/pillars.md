@@ -1,4 +1,4 @@
-# Solidify Pillars & 40-Check Reference
+# Solidify Pillars & Checks Reference
 
 ## 1. Make It Fast (`/solidify.fast`)
 

@@ -12,7 +12,7 @@
     <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.10+-3776AB.svg" alt="Python 3.10+"/></a>
 </p>
 
-An open-source, command-driven toolkit to audit, harden, polish, and ship AI-generated and spec-driven codebases — inspired by [`github/spec-kit`](https://github.com/github/spec-kit).
+An open-source, command-driven toolkit to audit, harden, polish, and ship AI-generated and spec-driven codebases - inspired by [`github/spec-kit`](https://github.com/github/spec-kit).
 
 ---
 
@@ -29,7 +29,7 @@ Solidify:   standards → audit → plan → tasks → harden → verify → shi
 
 ---
 
-## The 6 Pillars (40 Checks)
+## The 6 Pillars
 
 | Pillar | Slash Command | Checks | Focus |
 | :--- | :--- | :---: | :--- |
@@ -40,7 +40,7 @@ Solidify:   standards → audit → plan → tasks → harden → verify → shi
 | **5. Make It Reliable** | `/solidify.reliable` | 7 | Automated backups, structured JSON logs, OpenTelemetry tracing, API timeouts, integration tests, auto rollbacks, p95 latency |
 | **6. Make It Polished** *(optional)* | `/solidify.polish` | 8 | Visual hierarchy, 12-column grid, 3-step type scale, one accent color, hero depth/WebGL, staggered reveal, scroll-linked motion, micro-interactions |
 
-See the full 40-check reference in [docs/pillars.md](docs/pillars.md).
+See the full checks reference in [docs/pillars.md](docs/pillars.md).
 
 ---
 
@@ -89,7 +89,7 @@ solidify audit . --json
 solidify validate .
 solidify status .
 
-# Browse all 40 checks or bundled YAML workflows
+# Browse all checks or bundled YAML workflows
 solidify list
 solidify workflows
 ```
@@ -154,7 +154,7 @@ Initializing a repository creates:
 ├── audits/                            # Heuristic & agent audit reports + release record
 ├── plans/                             # Remediation blueprint & ordered H### tasks
 ├── checklists/
-│   └── production-readiness.md        # 40-check live go-live checklist
+│   └── production-readiness.md        # live go-live checklist
 ├── templates/                         # Reusable markdown templates
 ├── workflows/                         # YAML workflow pipelines
 └── scripts/                           # Helper scripts (ps1/sh + python)
@@ -174,4 +174,4 @@ uv run ruff check src tests
 
 ## License
 
-MIT License — Copyright © 2026 Haleplay. See [LICENSE](LICENSE).
+MIT License - Copyright © 2026 Haleplay. See [LICENSE](LICENSE).

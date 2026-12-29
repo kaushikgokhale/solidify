@@ -7,6 +7,7 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
+from solidify_cli.checks import CHECKS
 from solidify_cli.main import app
 
 runner = CliRunner()
@@ -20,7 +21,7 @@ def test_cli_version_list_workflows() -> None:
     res_list = runner.invoke(app, ["list", "--json"])
     assert res_list.exit_code == 0
     items = json.loads(res_list.stdout)
-    assert len(items) == 40
+    assert len(items) == len(CHECKS)
 
     res_wf = runner.invoke(app, ["workflows"])
     assert res_wf.exit_code == 0
@@ -55,4 +56,4 @@ def test_cli_init_audit_validate_flow(tmp_path: Path) -> None:
 
     res_val = runner.invoke(app, ["validate", str(proj)])
     assert res_val.exit_code == 0
-    assert "0/40" in res_val.stdout
+    assert f"0/{len(CHECKS)}" in res_val.stdout

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from solidify_cli.checks import CHECKS
 from solidify_cli.scaffold import init_workspace
 from solidify_cli.validator import validate_workspace
 
@@ -20,7 +21,7 @@ def test_validate_initialized_and_updated_checklist(tmp_path: Path) -> None:
     report = validate_workspace(tmp_path)
     assert report.initialized
     assert report.ok
-    assert report.total_items == 40
+    assert report.total_items == len(CHECKS)
     assert report.total_done == 0
     assert any("standards.md" in w for w in report.warnings)
 
@@ -34,4 +35,4 @@ def test_validate_initialized_and_updated_checklist(tmp_path: Path) -> None:
 
     report2 = validate_workspace(tmp_path)
     assert report2.total_done == 2
-    assert report2.total_items == 40
+    assert report2.total_items == len(CHECKS)

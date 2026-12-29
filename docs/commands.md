@@ -13,7 +13,7 @@
 - `solidify status [PATH]`
   Alias for quick checklist progress reporting.
 - `solidify list [--pillar KEY] [--json]`
-  Display the full 40-check catalog.
+  Display the full checks catalog.
 - `solidify workflows`
   List bundled YAML Spec-to-Production pipelines.
 - `solidify version`

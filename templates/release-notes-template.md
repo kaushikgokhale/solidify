@@ -2,7 +2,7 @@
 
 ## Readiness Gate Summary
 - **Solidify Audit Score:** `__/100 (Grade _)`
-- **Checklist Completion:** `__/40` (all P0/critical items verified)
+- **Checklist Completion:** `__/__` (all P0/critical items verified)
 - **Open Exceptions:** `None` | `[CHECK-ID + owner + expiry]`
 
 ## Verification Evidence

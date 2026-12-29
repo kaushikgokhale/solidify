@@ -33,7 +33,7 @@ If `solidify audit` later grows into a tree-sitter / AST-based static analysis e
 
 ## Package Structure
 
-- `src/solidify_cli/checks.py` — single source of truth for the 6 pillars and 40 checks.
+- `src/solidify_cli/checks.py` — single source of truth for the 6 pillars and all checks.
 - `src/solidify_cli/agents.py` — agent directory layouts, detection, and frontmatter adapters.
 - `src/solidify_cli/scaffold.py` — `.solidify/` workspace bootstrapping and bundled asset resolution.
 - `src/solidify_cli/auditor.py` — fast local heuristic scanner, scoring, and Markdown/JSON rendering.

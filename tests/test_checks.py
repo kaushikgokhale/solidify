@@ -11,16 +11,9 @@ from solidify_cli.scaffold import get_assets_root
 def test_pillar_and_check_counts() -> None:
     counts = get_pillar_counts()
     assert len(PILLARS) == 6
-    assert counts == {
-        "fast": 7,
-        "ux": 6,
-        "secure": 6,
-        "scale": 6,
-        "reliable": 7,
-        "polish": 8,
-    }
-    assert len(CHECKS) == 40
-    assert len(get_checks(include_polish=False)) == 32
+    assert all(count > 0 for count in counts.values())
+    assert sum(counts.values()) == len(CHECKS)
+    assert len(get_checks(include_polish=False)) == len(CHECKS) - counts["polish"]
 
 
 def test_check_ids_are_unique_and_well_formed() -> None:

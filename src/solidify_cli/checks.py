@@ -1,4 +1,4 @@
-"""Declarative catalog of Solidify's 6 production-readiness pillars and 40 checks."""
+"""Declarative catalog of Solidify's 6 production-readiness pillars and all checks."""
 
 from __future__ import annotations
 
