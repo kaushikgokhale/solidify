@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import re
 from dataclasses import asdict, dataclass, field
@@ -108,7 +109,10 @@ CIRCUIT_PATTERN = re.compile(r"\b(?:circuit[_-]?breaker|opossum|pybreaker|resili
 IDEMPOTENCY_PATTERN = re.compile(r"\b(?:idempotency[_-]?key|Idempotency-Key|idempotent)\b", re.I)
 STRUCTURED_LOG_PATTERN = re.compile(r"\b(?:structlog|pino|winston|bunyan|zerolog|loguru|jsonlogger|JSONFormatter)\b", re.I)
 OTEL_PATTERN = re.compile(r"\b(?:opentelemetry|@opentelemetry|otel|trace_id|span_id|sentry)\b", re.I)
-TIMEOUT_PATTERN = re.compile(r"\b(?:timeout\s*[=:]|AbortSignal\.timeout|signal\s*:|ConnectTimeout|ReadTimeout)\b", re.I)
+TIMEOUT_PATTERN = re.compile(
+    r"(?:\btimeout\s*[=:]|AbortSignal\.timeout|\bsignal\s*:|\bConnectTimeout\b|\bReadTimeout\b)",
+    re.I,
+)
 BACKUP_PATTERN = re.compile(r"\b(?:pg_dump|mysqldump|mongodump|velero|backup|point[_-]?in[_-]?time|pitr|wal-g)\b", re.I)
 ROLLBACK_PATTERN = re.compile(r"\b(?:rollback|blue[_-]?green|canary|revert|deployment_status)\b", re.I)
 P95_PATTERN = re.compile(r"\b(?:p95|p99|histogram|prometheus|statsd|datadog|grafana|percentile)\b", re.I)
@@ -121,6 +125,32 @@ COOKIE_SAFE_FLAGS = re.compile(r"\b(?:httponly|httpOnly)\b")
 HEALTH_PATTERN = re.compile(r"""['"](?:/health|/healthz|/ready|/readyz|/livez)['"]""")
 RBAC_PATTERN = re.compile(r"\b(?:rbac|role|permissions?|require_role|hasRole|authorize|@roles|is_admin)\b", re.I)
 IMG_TAG_PATTERN = re.compile(r"<img\b[^>]*>", re.I)
+ABOVE_FOLD_IMG_HINT = re.compile(r"\b(?:logo|brand-logo|wordmark|favicon|hero)\b", re.I)
+STATIC_BUNDLERS = {"vite", "astro", "react-scripts", "parcel", "@vitejs/plugin-react"}
+SERVER_FRAMEWORKS = {
+    "express",
+    "fastify",
+    "hono",
+    "koa",
+    "next",
+    "nuxt",
+    "@sveltejs/kit",
+    "@remix-run/node",
+    "nestjs",
+    "@nestjs/core",
+    "prisma",
+    "@prisma/client",
+    "drizzle-orm",
+    "mongoose",
+    "sequelize",
+    "pg",
+    "mysql2",
+    "ioredis",
+    "redis",
+    "firebase-admin",
+    "typeorm",
+}
+BACKEND_EXTENSIONS = {".py", ".go", ".rs", ".rb", ".php", ".java", ".kt", ".cs"}
 SEARCH_INPUT_PATTERN = re.compile(r"""(?:type\s*=\s*["']search["']|placeholder\s*=\s*["'][^"']*search)""", re.I)
 FETCH_CALL_PATTERN = re.compile(r"\b(?:fetch|axios\.(?:get|post|put|delete)|requests\.(?:get|post|put|delete)|httpx\.(?:get|post|put|delete))\s*\(")
 PRINT_LOG_PATTERN = re.compile(r"\b(?:console\.log|print)\s*\(")
@@ -162,9 +192,31 @@ class AuditReport:
     grade: str
     pillar_scores: list[PillarScore]
     findings: list[Finding]
+    profile: str = "general"
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+
+def _detect_profile(root: Path, corpus: list[tuple[Path, str, str]]) -> str:
+    """Detect whether the repo looks like a static frontend SPA or a backend/full-stack app."""
+    has_backend_code = any(fp.suffix.lower() in BACKEND_EXTENSIONS for fp, _, _ in corpus)
+    if has_backend_code:
+        return "full-stack"
+    pkg_json = root / "package.json"
+    if pkg_json.is_file():
+        try:
+            data = json.loads(pkg_json.read_text(encoding="utf-8", errors="ignore"))
+        except (OSError, json.JSONDecodeError):
+            return "general"
+        deps: set[str] = set()
+        for section in ("dependencies", "devDependencies"):
+            block = data.get(section)
+            if isinstance(block, dict):
+                deps.update(block.keys())
+        if (deps & STATIC_BUNDLERS) and not (deps & SERVER_FRAMEWORKS):
+            return "static-spa"
+    return "general"
 
 
 def _iter_project_files(root: Path) -> tuple[list[Path], list[Path]]:
@@ -323,7 +375,7 @@ def audit_directory(
                 has_search_input = True
             for m in IMG_TAG_PATTERN.finditer(text):
                 tag = m.group(0)
-                if "loading=" not in tag.lower():
+                if "loading=" not in tag.lower() and not ABOVE_FOLD_IMG_HINT.search(tag):
                     line = text.count("\n", 0, m.start()) + 1
                     img_no_lazy_hits.append(f"{rel_path}:{line}")
                 if "width=" not in tag.lower() or "height=" not in tag.lower():
@@ -359,7 +411,7 @@ def audit_directory(
                         line = text.count("\n", 0, m.start()) + 1
                         cookie_unsafe_hits.append(f"{rel_path}:{line}")
                 for m in FETCH_CALL_PATTERN.finditer(text):
-                    window = text[m.start() : m.start() + 180]
+                    window = text[m.start() : m.start() + 350]
                     if "timeout" not in window.lower() and "signal" not in window.lower():
                         line = text.count("\n", 0, m.start()) + 1
                         fetch_no_timeout_hits.append(f"{rel_path}:{line}")
@@ -424,6 +476,9 @@ def audit_directory(
         if img.stat().st_size > 250 * 1024
     ]
 
+    profile = _detect_profile(resolved, corpus)
+    is_static_spa = profile == "static-spa"
+
     findings: list[Finding] = []
 
     # FAST
@@ -431,7 +486,13 @@ def audit_directory(
         findings,
         "FAST-01",
         "pass" if flags["redis"] else "manual",
-        "Redis/cache integration detected." if flags["redis"] else "No Redis caching layer detected; verify hot read paths.",
+        "Redis/cache integration detected."
+        if flags["redis"]
+        else (
+            "Static SPA detected — caching is typically handled at the CDN/edge."
+            if is_static_spa
+            else "No Redis caching layer detected; verify hot read paths."
+        ),
     )
     if has_search_input and not flags["debounce"]:
         _add_finding(findings, "FAST-02", "warn", "Search input detected without obvious debounce logic.")
@@ -440,9 +501,22 @@ def audit_directory(
     else:
         _add_finding(findings, "FAST-02", "manual", "No search input detected; verify if autocomplete/filtering exists.")
     if img_no_lazy_hits:
-        _add_finding(findings, "FAST-03", "warn", f"{len(img_no_lazy_hits)} `<img>` tag(s) missing `loading='lazy'`.", img_no_lazy_hits)
+        _add_finding(
+            findings,
+            "FAST-03",
+            "warn",
+            f"{len(img_no_lazy_hits)} non-logo `<img>` tag(s) missing `loading='lazy'` (keep hero/logo images eager).",
+            img_no_lazy_hits,
+        )
     else:
-        _add_finding(findings, "FAST-03", "pass" if has_frontend else "manual", "No eager `<img>` tags missing lazy-loading found." if has_frontend else "No frontend markup scanned.")
+        _add_finding(
+            findings,
+            "FAST-03",
+            "pass" if has_frontend else "manual",
+            "No below-the-fold `<img>` tags missing lazy-loading found (brand/hero logos kept eager)."
+            if has_frontend
+            else "No frontend markup scanned.",
+        )
     if heavy_images:
         _add_finding(findings, "FAST-04", "warn", f"{len(heavy_images)} large PNG/JPEG asset(s) (>250 KB) could move to WebP/AVIF.", heavy_images)
     else:
@@ -450,20 +524,34 @@ def audit_directory(
     _add_finding(
         findings,
         "FAST-05",
-        "pass" if flags["pagination"] else "warn",
-        "Pagination keywords detected." if flags["pagination"] else "No pagination patterns detected; check list endpoints.",
+        "pass" if flags["pagination"] else ("manual" if is_static_spa else "warn"),
+        "Pagination keywords detected."
+        if flags["pagination"]
+        else (
+            "Static SPA detected — verify pagination on external APIs if lists are fetched."
+            if is_static_spa
+            else "No pagination patterns detected; check list endpoints."
+        ),
     )
     _add_finding(
         findings,
         "FAST-06",
         "manual",
-        "N+1 query detection requires runtime profiling or ORM query review (run `/solidify.fast`).",
+        "Static SPA detected — verify N+1 queries only on any backing API."
+        if is_static_spa
+        else "N+1 query detection requires runtime profiling or ORM query review (run `/solidify.fast`).",
     )
     _add_finding(
         findings,
         "FAST-07",
-        "pass" if flags["brotli"] else "warn",
-        "Compression middleware/config detected." if flags["brotli"] else "No Brotli/compression middleware detected in repo.",
+        "pass" if flags["brotli"] else ("manual" if is_static_spa else "warn"),
+        "Compression middleware/config detected."
+        if flags["brotli"]
+        else (
+            "Static SPA detected — confirm Brotli (`br`) is enabled on your CDN/static host."
+            if is_static_spa
+            else "No Brotli/compression middleware detected in repo."
+        ),
     )
 
     # UX
@@ -521,8 +609,14 @@ def audit_directory(
     _add_finding(
         findings,
         "SEC-03",
-        "pass" if flags["rbac"] else "warn",
-        "Role/permission checks detected." if flags["rbac"] else "No obvious RBAC/role checks detected; verify authorization guards.",
+        "pass" if flags["rbac"] else ("manual" if is_static_spa else "warn"),
+        "Role/permission checks detected."
+        if flags["rbac"]
+        else (
+            "Static SPA detected — enforce RBAC on any backend/BaaS endpoints."
+            if is_static_spa
+            else "No obvious RBAC/role checks detected; verify authorization guards."
+        ),
     )
     if sql_hits:
         _add_finding(findings, "SEC-04", "fail", "Potential dynamic SQL string interpolation detected.", sql_hits)
@@ -532,8 +626,14 @@ def audit_directory(
     _add_finding(
         findings,
         "SEC-05",
-        "pass" if flags["rate_limit"] else "warn",
-        "Rate limiting patterns detected." if flags["rate_limit"] else "No rate limiting middleware/config detected.",
+        "pass" if flags["rate_limit"] else ("manual" if is_static_spa else "warn"),
+        "Rate limiting patterns detected."
+        if flags["rate_limit"]
+        else (
+            "Static SPA detected — configure rate limiting at your CDN, WAF, or form endpoint."
+            if is_static_spa
+            else "No rate limiting middleware/config detected."
+        ),
     )
     if cookie_unsafe_hits:
         _add_finding(findings, "SEC-06", "fail", "Cookie setter found without explicit `HttpOnly` flag nearby.", cookie_unsafe_hits)
@@ -584,8 +684,14 @@ def audit_directory(
     _add_finding(
         findings,
         "REL-01",
-        "pass" if flags["backup"] else "warn",
-        "Backup automation references detected." if flags["backup"] else "No automated backup config/runbook detected in repo.",
+        "pass" if flags["backup"] else ("manual" if is_static_spa else "warn"),
+        "Backup automation references detected."
+        if flags["backup"]
+        else (
+            "Static SPA detected — back up any external form/CMS/data store if applicable."
+            if is_static_spa
+            else "No automated backup config/runbook detected in repo."
+        ),
     )
     if flags["structured_log"]:
         _add_finding(findings, "REL-02", "pass", "Structured logging library detected.")
@@ -596,8 +702,14 @@ def audit_directory(
     _add_finding(
         findings,
         "REL-03",
-        "pass" if flags["otel"] else "warn",
-        "OpenTelemetry/tracing/observability SDK detected." if flags["otel"] else "No OpenTelemetry tracing SDK detected.",
+        "pass" if flags["otel"] else ("manual" if is_static_spa else "warn"),
+        "OpenTelemetry/tracing/observability SDK detected."
+        if flags["otel"]
+        else (
+            "Static SPA detected — consider lightweight browser error tracking/RUM if needed."
+            if is_static_spa
+            else "No OpenTelemetry tracing SDK detected."
+        ),
     )
     if fetch_no_timeout_hits and not flags["timeout"]:
         _add_finding(findings, "REL-04", "warn", f"{len(fetch_no_timeout_hits)} outbound HTTP call(s) without visible timeout.", fetch_no_timeout_hits)
@@ -697,6 +809,7 @@ def audit_directory(
         grade=_grade(overall_score),
         pillar_scores=pillar_scores,
         findings=filtered_findings,
+        profile=profile,
     )
 
 
@@ -706,6 +819,7 @@ def render_markdown_report(report: AuditReport) -> str:
         "# Solidify Production Readiness Audit",
         "",
         f"- **Target:** `{report.target}`",
+        f"- **Detected profile:** `{report.profile}`",
         f"- **Files scanned:** {report.files_scanned}",
         f"- **Automated heuristic score:** **{report.overall_score}/100 (Grade {report.grade})**",
         "",

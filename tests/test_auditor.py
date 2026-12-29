@@ -26,7 +26,7 @@ def test_auditor_flags_security_and_ux_issues(tmp_path: Path) -> None:
     )
     page_tsx = tmp_path / "Page.tsx"
     page_tsx.write_text(
-        'export const Page = () => <img src="/hero.png" />;\n',
+        'export const Page = () => <img src="/gallery-item.png" />;\n',
         encoding="utf-8",
     )
 
@@ -72,3 +72,39 @@ def test_auditor_recognizes_hardened_patterns(tmp_path: Path) -> None:
     assert by_id["SEC-02"].status == "pass"
     assert by_id["SEC-03"].status == "pass"
     assert by_id["SEC-04"].status == "pass"
+
+
+def test_auditor_static_spa_and_logo_img_handling(tmp_path: Path) -> None:
+    (tmp_path / "package.json").write_text(
+        '{"name": "site", "dependencies": {"react": "^19.0.0"}, "devDependencies": {"vite": "^8.0.0"}}',
+        encoding="utf-8",
+    )
+    (tmp_path / "App.tsx").write_text(
+        'export const App = () => <img src={brandLogo} alt="Brand" className="brand-logo" />;\n',
+        encoding="utf-8",
+    )
+    report = audit_directory(tmp_path)
+    by_id = {f.check_id: f for f in report.findings}
+    assert report.profile == "static-spa"
+    assert by_id["FAST-03"].status == "pass"
+    assert by_id["UX-03"].status == "warn"
+    assert by_id["FAST-07"].status == "manual"
+    assert by_id["SEC-05"].status == "manual"
+    assert by_id["REL-01"].status == "manual"
+    assert by_id["REL-03"].status == "manual"
+
+
+def test_auditor_detects_abort_signal_timeout(tmp_path: Path) -> None:
+    (tmp_path / "client.ts").write_text(
+        "export async function post(url: string, controller: AbortController) {\n"
+        "  return fetch(url, {\n"
+        "    method: 'POST',\n"
+        "    headers: { 'Content-Type': 'application/json' },\n"
+        "    signal: controller.signal,\n"
+        "  });\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    report = audit_directory(tmp_path, pillar="reliable")
+    by_id = {f.check_id: f for f in report.findings}
+    assert by_id["REL-04"].status == "pass"

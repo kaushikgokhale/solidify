@@ -216,6 +216,7 @@ def audit(
         console.print(
             Panel.fit(
                 f"Target: [bold]{report.target}[/bold]\n"
+                f"Profile: [cyan]{report.profile}[/cyan] | "
                 f"Files scanned: {report.files_scanned} | "
                 f"Score: [{score_color}]{report.overall_score}/100 (Grade {report.grade})[/{score_color}]",
                 title="Solidify Audit",
