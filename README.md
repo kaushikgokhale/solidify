@@ -164,18 +164,6 @@ Initializing a repository creates:
 
 ---
 
-## Development
-
-```bash
-git clone https://github.com/kaushikgokhale/solidify.git
-cd solidify
-uv sync --extra dev
-uv run pytest
-uv run ruff check src tests
-```
-
-## License
-
-MIT License - Copyright © 2026 Haleplay.
+## Contribution
 
 Made with ❤️ by [Kaushik Gokhale](https://www.linkedin.com/in/kaushikgokhale)
