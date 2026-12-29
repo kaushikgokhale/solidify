@@ -1,10 +1,9 @@
 <div align="center">
     <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="./media/logo_large_dark.webp"/>
-        <source media="(prefers-color-scheme: light)" srcset="./media/logo_large.webp"/>
-        <img src="./media/logo_large.webp" alt="Solidify Logo" width="200" height="200"/>
+        <source media="(prefers-color-scheme: dark)" srcset="./media/solidify-logo-white.png"/>
+        <source media="(prefers-color-scheme: light)" srcset="./media/solidify-logo-black.png"/>
+        <img src="./media/solidify-logo-black.png" alt="Solidify" width="400"/>
     </picture>
-    <h1>Solidify</h1>
     <h3><em>Spec Kit gets you building. Solidify gets you to production.</em></h3>
 </div>
 
