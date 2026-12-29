@@ -1,4 +1,4 @@
-name: CI
+name: Solidify CI/CD
 
 on:
   push:
