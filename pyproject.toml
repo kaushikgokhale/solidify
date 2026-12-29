@@ -1,6 +1,6 @@
 [project]
 name = "solidify-cli"
-version = "0.1.0"
+version = "1.0.0"
 description = "Spec Kit gets you building. Solidify gets you to production. A command-driven toolkit to audit, harden, and ship AI-generated codebases."
 readme = "README.md"
 license = { text = "MIT" }
@@ -20,7 +20,7 @@ keywords = [
     "workflow",
 ]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",

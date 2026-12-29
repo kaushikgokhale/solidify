@@ -2,7 +2,7 @@
 
 All notable changes to Solidify will be documented in this file.
 
-## [0.1.0] - 2026-12-29
+## [1.0.0] - 2026-12-29
 
 ### Added
 - Initial open-source release of **Solidify** (`solidify-cli`), inspired by `github/spec-kit`.
