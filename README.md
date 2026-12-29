@@ -117,15 +117,15 @@ Targeted pillar commands can be run anytime:
 
 ## Supported AI Agents
 
-| Agent | `--ai` Flag | Installed Location |
-| :--- | :--- | :--- |
-| Claude Code | `claude` | `.claude/commands/` |
-| GitHub Copilot | `copilot` | `.github/prompts/*.prompt.md` |
-| Cursor | `cursor` | `.cursor/commands/` |
-| Gemini CLI | `gemini` | `.gemini/commands/` |
-| OpenAI Codex CLI | `codex` | `.codex/prompts/` |
-| Antigravity | `antigravity` | `.agents/workflows/` |
-| Generic | `generic` | `.solidify/commands/` |
+| Logo | Agent | `--ai` Flag | Installed Location |
+| :---: | :--- | :--- | :--- |
+| <img src="./media/agents/claude-code.svg" alt="Claude Code" width="22" height="22"/> | Claude Code | `claude` | `.claude/commands/` |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/agents/github-copilot-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="./media/agents/github-copilot-light.svg"/><img src="./media/agents/github-copilot-light.svg" alt="GitHub Copilot" width="22" height="22"/></picture> | GitHub Copilot | `copilot` | `.github/prompts/*.prompt.md` |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/agents/cursor-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="./media/agents/cursor-light.svg"/><img src="./media/agents/cursor-light.svg" alt="Cursor" width="22" height="22"/></picture> | Cursor | `cursor` | `.cursor/commands/` |
+| <img src="./media/agents/gemini.svg" alt="Gemini CLI" width="22" height="22"/> | Gemini CLI | `gemini` | `.gemini/commands/` |
+| <img src="./media/agents/codex.svg" alt="OpenAI Codex CLI" width="22" height="22"/> | OpenAI Codex CLI | `codex` | `.codex/prompts/` |
+| <img src="./media/agents/antigravity.svg" alt="Antigravity" width="22" height="22"/> | Antigravity | `antigravity` | `.agents/workflows/` |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/solidify-icon-white.png"/><source media="(prefers-color-scheme: light)" srcset="./media/solidify-icon-black.png"/><img src="./media/solidify-icon-black.png" alt="Generic" width="22" height="22"/></picture> | Generic | `generic` | `.solidify/commands/` |
 
 Use `--ai all` to install for every supported agent at once, or `--ai claude,cursor` for a subset.
 
