@@ -124,7 +124,6 @@ Targeted pillar commands can be run anytime:
 | Cursor | `cursor` | `.cursor/commands/` |
 | Gemini CLI | `gemini` | `.gemini/commands/` |
 | OpenAI Codex CLI | `codex` | `.codex/prompts/` |
-| Windsurf | `windsurf` | `.windsurf/workflows/` |
 | Antigravity | `antigravity` | `.agents/workflows/` |
 | Generic | `generic` | `.solidify/commands/` |
 

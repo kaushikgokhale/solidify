@@ -81,7 +81,7 @@ def init(
     ai: str = typer.Option(
         "claude",
         "--ai",
-        help="Comma-separated agent key(s): claude, copilot, cursor, gemini, codex, windsurf, antigravity, generic, all.",
+        help="Comma-separated agent key(s): claude, copilot, cursor, gemini, codex, antigravity, generic, all.",
     ),
     script: str | None = typer.Option(
         None, "--script", help="Script flavor to copy: sh, ps, or py (defaults to OS)."

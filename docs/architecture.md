@@ -14,7 +14,7 @@ Solidify (ship to production):
 
 Both tools share the same core philosophy:
 - **Version-controlled markdown artifacts** inside a dot-folder (`.specify/` vs `.solidify/`).
-- **Agent-agnostic slash commands** generated for Claude Code, GitHub Copilot, Cursor, Gemini CLI, Codex, Windsurf, Antigravity, or generic repos.
+- **Agent-agnostic slash commands** generated for Claude Code, GitHub Copilot, Cursor, Gemini CLI, Codex, Antigravity, or generic repos.
 - **Small Python CLI packaged with `uv`** so teams can run it cross-platform with zero compilation step.
 
 ## Python vs Rust Rationale

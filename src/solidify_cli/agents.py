@@ -64,15 +64,6 @@ AGENTS: dict[str, AgentIntegration] = {
         invocation_prefix="/",
         frontmatter_style="markdown",
     ),
-    "windsurf": AgentIntegration(
-        key="windsurf",
-        name="Windsurf",
-        commands_dir=".windsurf/workflows",
-        extension=".md",
-        cli_binary="windsurf",
-        invocation_prefix="/",
-        frontmatter_style="windsurf",
-    ),
     "antigravity": AgentIntegration(
         key="antigravity",
         name="Antigravity",
@@ -80,7 +71,7 @@ AGENTS: dict[str, AgentIntegration] = {
         extension=".md",
         cli_binary="agy",
         invocation_prefix="/",
-        frontmatter_style="windsurf",
+        frontmatter_style="markdown",
     ),
     "generic": AgentIntegration(
         key="generic",
@@ -135,8 +126,6 @@ def render_command_content(raw_markdown: str, agent: AgentIntegration, command_n
 
     if agent.frontmatter_style == "copilot":
         header = f'---\nmode: agent\ndescription: "{description}"\n---\n\n'
-    elif agent.frontmatter_style == "windsurf":
-        header = f'---\ndescription: "{description}"\n---\n\n'
     elif agent.frontmatter_style == "claude":
         header = f'---\ndescription: "{description}"\n---\n\n'
     else:
