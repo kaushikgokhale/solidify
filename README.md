@@ -155,12 +155,6 @@ Initializing a repository creates:
 
 ---
 
-## Architecture Note: Why Python (and when Rust?)
-
-Solidify uses **Python 3.10+ (`uv`)** to match `github/spec-kit` directly: zero-build cross-platform installs via `uvx`, easy Markdown/workflow contribution for open-source contributors, and fast I/O-bound scaffolding and heuristic scanning. See [docs/architecture.md](docs/architecture.md) for the full Python vs Rust trade-off and future hybrid path if AST-level scanning is added later.
-
----
-
 ## Development
 
 ```bash
@@ -171,10 +165,6 @@ uv run pytest
 uv run ruff check src tests
 ```
 
-## Contributing
-
-Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) to propose new checks, sharpen heuristics, or add agent integrations.
-
 ## License
 
-MIT License — Copyright (c) 2026 Haleplay. See [LICENSE](LICENSE).
+MIT License — Copyright © 2026 Haleplay. See [LICENSE](LICENSE).
