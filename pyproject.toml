@@ -1,0 +1,94 @@
+[project]
+name = "solidify-cli"
+version = "0.1.0"
+description = "Spec Kit gets you building. Solidify gets you to production. A command-driven toolkit to audit, harden, and ship AI-generated codebases."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Haleplay" },
+]
+keywords = [
+    "ai",
+    "spec-driven-development",
+    "spec-kit",
+    "production-readiness",
+    "security",
+    "performance",
+    "observability",
+    "cli",
+    "workflow",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Security",
+]
+dependencies = [
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "pyyaml>=6.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Haleplay/solidify"
+Repository = "https://github.com/Haleplay/solidify"
+Issues = "https://github.com/Haleplay/solidify/issues"
+
+[project.scripts]
+solidify = "solidify_cli.main:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/solidify_cli"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"templates" = "solidify_cli/_assets/templates"
+"workflows" = "solidify_cli/_assets/workflows"
+"scripts" = "solidify_cli/_assets/scripts"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/templates",
+    "/workflows",
+    "/scripts",
+    "/docs",
+    "/tests",
+    "/README.md",
+    "/LICENSE",
+    "/CONTRIBUTING.md",
+    "/CHANGELOG.md",
+    "/SECURITY.md",
+    "/CODE_OF_CONDUCT.md",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008", "E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

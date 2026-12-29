@@ -1,0 +1,47 @@
+id: full-production
+name: Full Spec-to-Production Pipeline
+version: "1.0"
+description: End-to-end hardening across all 5 core pillars plus optional UI design polish.
+steps:
+  - id: standards
+    command: /solidify.standards
+    output: .solidify/memory/standards.md
+    gate: All SLOs and security rules defined without TBD placeholders
+  - id: audit
+    command: /solidify.audit
+    output: .solidify/audits/audit-report.md
+    gate: All checks reviewed and evidenced
+  - id: plan
+    command: /solidify.plan
+    output: .solidify/plans/remediation-plan.md
+    gate: Wave 0/1/2 remediation plan approved
+  - id: tasks
+    command: /solidify.tasks
+    output: .solidify/plans/tasks.md
+    gate: Actionable dependency-ordered H### tasks created
+  - id: secure
+    command: /solidify.secure
+    gate: SEC-01 through SEC-06 pass with tests
+  - id: reliable
+    command: /solidify.reliable
+    gate: Backups, structured logs, tracing, timeouts, integration tests, rollbacks, p95 alerts ready
+  - id: scale
+    command: /solidify.scale
+    gate: Statelessness, queues, health probes, circuit breakers, idempotency verified
+  - id: fast
+    command: /solidify.fast
+    gate: Caching, debounce, lazy images, WebP, pagination, N+1, Brotli verified
+  - id: ux
+    command: /solidify.ux
+    gate: Skeletons, optimistic UI, CLS, responsive layouts, empty states, transitions verified
+  - id: polish
+    command: /solidify.polish
+    optional: true
+    gate: Hierarchy, 12-col grid, type scale, single accent, motion, micro-interactions reviewed
+  - id: verify
+    command: /solidify.verify
+    gate: Tests, linter, build, and `solidify validate` pass
+  - id: ship
+    command: /solidify.ship
+    output: .solidify/audits/release-record.md
+    gate: Explicit GO verdict with tested rollback plan

@@ -1,0 +1,29 @@
+id: mvp-launch
+name: MVP Pre-Launch Safety Net
+version: "1.0"
+description: Fast launch gate focused on P0 security, reliability, and critical performance/UX essentials.
+steps:
+  - id: standards
+    command: /solidify.standards
+    output: .solidify/memory/standards.md
+    gate: Minimum launch bar documented
+  - id: audit
+    command: /solidify.audit
+    output: .solidify/audits/audit-report.md
+    gate: Critical/P0 issues identified
+  - id: secure
+    command: /solidify.secure
+    gate: SEC-01 through SEC-06 verified (no secrets, SQLi, weak hashes, missing RBAC, or insecure cookies)
+  - id: reliable
+    command: /solidify.reliable
+    gate: Backups, timeouts, structured logs, and core integration tests active
+  - id: harden-p0
+    command: /solidify.harden
+    gate: Idempotency (SCALE-06) and pagination (FAST-05) addressed
+  - id: verify
+    command: /solidify.verify
+    gate: Automated tests and `solidify audit --fail-on fail` pass
+  - id: ship
+    command: /solidify.ship
+    output: .solidify/audits/release-record.md
+    gate: Explicit GO verdict with rollback command ready

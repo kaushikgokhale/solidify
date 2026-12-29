@@ -1,0 +1,14 @@
+id: polish-sprint
+name: UX & Visual Craft Sprint
+version: "1.0"
+description: Polish perceived speed, resilient UI states, typography, layout rhythm, and purposeful motion.
+steps:
+  - id: ux
+    command: /solidify.ux
+    gate: Skeletons, optimistic UI, CLS < 0.1, responsive layouts, empty states, reduced-motion transitions
+  - id: polish
+    command: /solidify.polish
+    gate: Hierarchy, 12-col grid, 3-5 step type scale, one accent color, micro-interactions complete
+  - id: verify
+    command: /solidify.verify
+    gate: Contrast, keyboard focus, reduced-motion, and mobile viewport checks pass
