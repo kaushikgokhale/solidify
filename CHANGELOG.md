@@ -14,7 +14,9 @@ All notable changes to Solidify will be documented in this file.
   - Make It Reliable (`REL-01`–`REL-07`)
   - Make It Polished (`POLISH-01`–`POLISH-08`, optional)
 - CLI commands: `init`, `check`, `audit`, `validate`, `status`, `list`, `workflows`, `version`.
-- Fast local heuristic static auditor with Markdown/JSON output and CI `--fail-on` exit codes.
-- Multi-agent scaffolding for Claude Code, GitHub Copilot, Cursor, Gemini CLI, OpenAI Codex CLI, Windsurf, Antigravity, and Generic workspaces.
-- 13 `/solidify.*` slash-command prompts, 6 reusable markdown templates, 4 YAML workflows, and PowerShell/Bash/Python helper scripts.
+- Fast local heuristic static auditor with project profile detection (e.g. `static-spa`), Markdown/JSON output, and CI `--fail-on` exit codes.
+- Persistent `.solidify/memory/` workspace (`standards.md`, `architecture.md`, `decisions.md`) for cross-session hardening context.
+- Multi-agent scaffolding for Claude Code, GitHub Copilot, Grok Build (Cursor legacy), Gemini CLI, OpenAI Codex CLI, Antigravity, and Generic workspaces.
+- 13 `/solidify.*` slash-command prompts, 8 reusable markdown templates, 4 YAML workflows, and PowerShell/Bash/Python helper scripts.
 - GitHub Actions CI workflow (Ubuntu + Windows, Python 3.10/3.12/3.13) and automated test suite.
+- Community health files (`CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`).

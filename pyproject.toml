@@ -77,6 +77,8 @@ include = [
     "/LICENSE",
     "/CONTRIBUTING.md",
     "/CHANGELOG.md",
+    "/SECURITY.md",
+    "/CODE_OF_CONDUCT.md",
 ]
 
 [tool.ruff]
