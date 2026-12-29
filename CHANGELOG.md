@@ -2,6 +2,11 @@
 
 All notable changes to Solidify will be documented in this file.
 
+## [1.0.2] - 2026-12-29
+
+### Fixed
+- Converted relative image paths and documentation links in `README.md` to absolute URLs so logos, agent icons, and links render properly on PyPI (using `raw.githubusercontent.com` for PNGs and `cdn.jsdelivr.net` for SVGs so browsers receive `image/svg+xml`).
+
 ## [1.0.1] - 2026-12-29
 
 ### Changed

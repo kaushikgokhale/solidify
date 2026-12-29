@@ -1,3 +1,3 @@
 """Solidify: Production-readiness toolkit for spec-driven & AI-generated codebases."""
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"

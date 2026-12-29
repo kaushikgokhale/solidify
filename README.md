@@ -1,15 +1,15 @@
 <div align="center">
     <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="./media/solidify-logo-white.png"/>
-        <source media="(prefers-color-scheme: light)" srcset="./media/solidify-logo-black.png"/>
-        <img src="./media/solidify-logo-black.png" alt="Solidify" width="400"/>
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kaushikgokhale/solidify/main/media/solidify-logo-white.png"/>
+        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kaushikgokhale/solidify/main/media/solidify-logo-black.png"/>
+        <img src="https://raw.githubusercontent.com/kaushikgokhale/solidify/main/media/solidify-logo-black.png" alt="Solidify" width="400"/>
     </picture>
     <h3><em>Spec Kit gets you building. Solidify gets you to production.</em></h3>
 </div>
 
 <p align="center">
-    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"/></a>
-    <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.10+-3776AB.svg" alt="Python 3.10+"/></a>
+    <a href="https://github.com/kaushikgokhale/solidify/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"/></a>
+    <a href="https://github.com/kaushikgokhale/solidify/blob/main/pyproject.toml"><img src="https://img.shields.io/badge/Python-3.10+-3776AB.svg" alt="Python 3.10+"/></a>
 </p>
 
 An open-source, command-driven toolkit to audit, harden, polish, and ship AI-generated and spec-driven codebases - inspired by [`github/spec-kit`](https://github.com/github/spec-kit).
@@ -40,7 +40,7 @@ Solidify:   standards → audit → plan → tasks → harden → verify → shi
 | **5. Make It Reliable** | `/solidify.reliable` | 7 | Automated backups, structured JSON logs, OpenTelemetry tracing, API timeouts, integration tests, auto rollbacks, p95 latency |
 | **6. Make It Polished** *(optional)* | `/solidify.polish` | 8 | Visual hierarchy, 12-column grid, 3-step type scale, one accent color, hero depth/WebGL, staggered reveal, scroll-linked motion, micro-interactions |
 
-See the full checks reference in [docs/pillars.md](docs/pillars.md).
+See the full checks reference in [docs/pillars.md](https://github.com/kaushikgokhale/solidify/blob/main/docs/pillars.md).
 
 ---
 
@@ -119,12 +119,12 @@ Targeted pillar commands can be run anytime:
 
 | Agent | `--ai` Flag | Installed Location |
 | :--- | :--- | :--- |
-| <img src="./media/agents/claude-code.svg" alt="Claude Code" width="22" height="22" align="absmiddle"/>&nbsp;&nbsp;Claude Code | `claude` | `.claude/commands/` |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/agents/github-copilot-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="./media/agents/github-copilot-light.svg"/><img src="./media/agents/github-copilot-light.svg" alt="GitHub Copilot" width="22" height="22" align="absmiddle"/></picture>&nbsp;&nbsp;GitHub Copilot | `copilot` | `.github/prompts/*.prompt.md` |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/agents/cursor-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="./media/agents/cursor-light.svg"/><img src="./media/agents/cursor-light.svg" alt="Grok Build (Cursor)" width="22" height="22" align="absmiddle"/></picture>&nbsp;&nbsp;Grok Build (Cursor) | `grok` or `cursor` | `.grok/commands/` or `.cursor/commands/` |
-| <img src="./media/agents/gemini.svg" alt="Gemini CLI" width="22" height="22" align="absmiddle"/>&nbsp;&nbsp;Gemini CLI | `gemini` | `.gemini/commands/` |
-| <img src="./media/agents/codex.svg" alt="OpenAI Codex CLI" width="22" height="22" align="absmiddle"/>&nbsp;&nbsp;OpenAI Codex CLI | `codex` | `.codex/prompts/` |
-| <img src="./media/agents/antigravity.svg" alt="Antigravity" width="22" height="22" align="absmiddle"/>&nbsp;&nbsp;Antigravity | `antigravity` | `.agents/workflows/` |
+| <img src="https://cdn.jsdelivr.net/gh/kaushikgokhale/solidify@main/media/agents/claude-code.svg" alt="Claude Code" width="22" height="22" align="absmiddle"/>&nbsp;&nbsp;Claude Code | `claude` | `.claude/commands/` |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/kaushikgokhale/solidify@main/media/agents/github-copilot-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/kaushikgokhale/solidify@main/media/agents/github-copilot-light.svg"/><img src="https://cdn.jsdelivr.net/gh/kaushikgokhale/solidify@main/media/agents/github-copilot-light.svg" alt="GitHub Copilot" width="22" height="22" align="absmiddle"/></picture>&nbsp;&nbsp;GitHub Copilot | `copilot` | `.github/prompts/*.prompt.md` |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/kaushikgokhale/solidify@main/media/agents/cursor-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/kaushikgokhale/solidify@main/media/agents/cursor-light.svg"/><img src="https://cdn.jsdelivr.net/gh/kaushikgokhale/solidify@main/media/agents/cursor-light.svg" alt="Grok Build (Cursor)" width="22" height="22" align="absmiddle"/></picture>&nbsp;&nbsp;Grok Build (Cursor) | `grok` or `cursor` | `.grok/commands/` or `.cursor/commands/` |
+| <img src="https://cdn.jsdelivr.net/gh/kaushikgokhale/solidify@main/media/agents/gemini.svg" alt="Gemini CLI" width="22" height="22" align="absmiddle"/>&nbsp;&nbsp;Gemini CLI | `gemini` | `.gemini/commands/` |
+| <img src="https://cdn.jsdelivr.net/gh/kaushikgokhale/solidify@main/media/agents/codex.svg" alt="OpenAI Codex CLI" width="22" height="22" align="absmiddle"/>&nbsp;&nbsp;OpenAI Codex CLI | `codex` | `.codex/prompts/` |
+| <img src="https://cdn.jsdelivr.net/gh/kaushikgokhale/solidify@main/media/agents/antigravity.svg" alt="Antigravity" width="22" height="22" align="absmiddle"/>&nbsp;&nbsp;Antigravity | `antigravity` | `.agents/workflows/` |
 | Generic | `generic` | `.solidify/commands/` |
 
 Use `--ai all` to install for every supported agent at once, or `--ai claude,grok` for a subset.
@@ -135,10 +135,10 @@ Use `--ai all` to install for every supported agent at once, or `--ai claude,gro
 
 | Workflow ID | File | Purpose |
 | :--- | :--- | :--- |
-| `full-production` | [workflows/full-production.yml](workflows/full-production.yml) | Complete Spec-to-Production pipeline (all 6 pillars) |
-| `mvp-launch` | [workflows/mvp-launch.yml](workflows/mvp-launch.yml) | Fast pre-launch safety net (P0 security, reliability, core speed) |
-| `security-sprint` | [workflows/security-sprint.yml](workflows/security-sprint.yml) | Focused `SEC-01`–`SEC-06` hardening pass |
-| `polish-sprint` | [workflows/polish-sprint.yml](workflows/polish-sprint.yml) | UX resilience + visual craft & motion pass |
+| `full-production` | [workflows/full-production.yml](https://github.com/kaushikgokhale/solidify/blob/main/workflows/full-production.yml) | Complete Spec-to-Production pipeline (all 6 pillars) |
+| `mvp-launch` | [workflows/mvp-launch.yml](https://github.com/kaushikgokhale/solidify/blob/main/workflows/mvp-launch.yml) | Fast pre-launch safety net (P0 security, reliability, core speed) |
+| `security-sprint` | [workflows/security-sprint.yml](https://github.com/kaushikgokhale/solidify/blob/main/workflows/security-sprint.yml) | Focused `SEC-01`–`SEC-06` hardening pass |
+| `polish-sprint` | [workflows/polish-sprint.yml](https://github.com/kaushikgokhale/solidify/blob/main/workflows/polish-sprint.yml) | UX resilience + visual craft & motion pass |
 
 ---
 
