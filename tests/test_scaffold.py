@@ -55,6 +55,13 @@ def test_init_workspace_dry_run_writes_nothing(tmp_path: Path) -> None:
     assert not (tmp_path / ".gemini").exists()
 
 
+def test_init_workspace_supports_grok_and_cursor(tmp_path: Path) -> None:
+    res = init_workspace(tmp_path, ["grok", "cursor"], script_type="py")
+    assert (tmp_path / ".grok" / "commands" / "solidify.audit.md").is_file()
+    assert (tmp_path / ".cursor" / "commands" / "solidify.audit.md").is_file()
+    assert res.agent_keys == ["grok", "cursor"]
+
+
 def test_init_workspace_rejects_unknown_agent(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="Unknown agent"):
         init_workspace(tmp_path, ["unknown-agent"])
