@@ -2,6 +2,11 @@
 
 All notable changes to Solidify will be documented in this file.
 
+## [1.0.3] - 2026-12-30
+
+### Changed
+- Added PyPI badge and updated `README.md` Quick Start install commands to install `solidify-cli` directly from PyPI (`uv tool install`, `uvx --from solidify-cli`, and `pip install`).
+
 ## [1.0.2] - 2026-12-29
 
 ### Fixed

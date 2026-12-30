@@ -8,6 +8,7 @@
 </div>
 
 <p align="center">
+    <a href="https://pypi.org/project/solidify-cli/"><img src="https://img.shields.io/pypi/v/solidify-cli.svg" alt="PyPI"/></a>
     <a href="https://github.com/kaushikgokhale/solidify/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"/></a>
     <a href="https://github.com/kaushikgokhale/solidify/blob/main/pyproject.toml"><img src="https://img.shields.io/badge/Python-3.10+-3776AB.svg" alt="Python 3.10+"/></a>
 </p>
@@ -46,14 +47,17 @@ See the full checks reference in [docs/pillars.md](https://github.com/kaushikgok
 
 ## Quick Start
 
-### Install via `uv` (recommended)
+### Install from PyPI
 
 ```bash
-# Install globally
-uv tool install solidify-cli --from git+https://github.com/kaushikgokhale/solidify.git
+# Install globally with uv (recommended)
+uv tool install solidify-cli
 
 # Or run directly without installing
-uvx --from git+https://github.com/kaushikgokhale/solidify.git solidify init --here --ai claude
+uvx --from solidify-cli solidify init --here --ai claude
+
+# Or install with pip
+pip install solidify-cli
 ```
 
 ### Bootstrap a project
